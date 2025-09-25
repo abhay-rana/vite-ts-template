@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite';
-import fs from 'fs/promises';
 import path from 'path';
-import react from '@vitejs/plugin-react';
+import react from '@vitejs/plugin-react-swc'; // Instead of @vitejs/plugin-react -> for faster build times -> written in rust and replacement of the babel
 import eslint from 'vite-plugin-eslint';
 import removeConsole from 'vite-plugin-remove-console';
 import svgr from 'vite-plugin-svgr';
