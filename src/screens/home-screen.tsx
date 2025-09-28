@@ -1,34 +1,39 @@
 import React from 'react';
-import { Link } from 'wouter';
-import { Button } from '~/components';
-import { useAppLocation } from '~/components/library/routing';
+import DocsLayout, { DocsSection } from '~/components/docs/docs-layout';
+import OverviewDocs from '~/components/docs/sections/overview-docs';
+import RoutingDocs from '~/components/docs/sections/routing-docs';
+import ComponentsDocs from '~/components/docs/sections/components-docs';
+import HooksDocs from '~/components/docs/sections/hooks-docs';
 
 const HomeScreen: React.FC = () => {
-    const [_, setLocation] = useAppLocation();
-    return (
-        <>
-            <div className="flex  h-full flex-col items-center justify-center">
-                <div>Home Screen</div>
-                <div className="mt-10 flex flex-col gap-4">
-                    <Link to="/button">Button Components</Link>
-                </div>
-                <div className="mt-10 flex flex-col gap-4">
-                    <Link to="/full-loader">Overlay loader</Link>
-                </div>
-                <div className="mt-10 flex flex-col gap-4">
-                    <Link to="/tabs">Tabs</Link>
-                </div>
-                <div className="mt-10 flex flex-col gap-4">
-                    <Link to="/secure1">Secure Route</Link>
-                </div>
-                <div className="mt-10 flex flex-col gap-4">
-                    <Button onClick={() => setLocation('/secure1')}>
-                        Secure Route 2
-                    </Button>
-                </div>
-            </div>
-        </>
-    );
+    const sections: DocsSection[] = [
+        {
+            id: 'overview',
+            title: 'Overview',
+            icon: '🏠',
+            component: OverviewDocs,
+        },
+        {
+            id: 'routing',
+            title: 'Routing',
+            icon: '🛣️',
+            component: RoutingDocs,
+        },
+        {
+            id: 'components',
+            title: 'Components',
+            icon: '🎨',
+            component: ComponentsDocs,
+        },
+        {
+            id: 'hooks',
+            title: 'Hooks',
+            icon: '🔧',
+            component: HooksDocs,
+        },
+    ];
+
+    return <DocsLayout sections={sections} />;
 };
 
 export default HomeScreen;

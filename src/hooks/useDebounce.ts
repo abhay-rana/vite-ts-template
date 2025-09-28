@@ -1,55 +1,85 @@
-import debounce from 'lodash.debounce';
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 /**
  * A custom hook that debounces a callback function.
- * @param {Function} callback - The callback function to debounce.
- * @param {number} timer - The debounce delay in milliseconds (default: 1000ms).
- * @returns {Function} - The debounced function.
+ * @param callback - The callback function to debounce.
+ * @param timer - The debounce delay in milliseconds (default: 1000ms).
+ * @returns The debounced function with cancel method.
  */
+export function useDebounce<T extends (...args: unknown[]) => void>(
+    callback: T,
+    timer: number = 1000
+): T & { cancel(): void } {
+    const callbackRef = useRef<T>(callback);
+    const timeoutRef = useRef<number>();
 
-interface UseDebounce {
-    callback: (...args: any[]) => void;
-    timer?: number;
-}
-
-export const useDebounce: UseDebounce = (callback, timer = 1000) => {
-    const debouncedCallbackRef = useRef();
-
-    const debouncedCallback = useMemo(() => {
-        const debouncedFunction = (...args) => {
-            debouncedCallbackRef.current?.(...args);
-        };
-
-        return debounce(debouncedFunction, timer);
-    }, [timer]);
-
+    // Update the ref whenever callback changes
     useEffect(() => {
-        debouncedCallbackRef.current = callback;
-    }, [callback, debouncedCallback]);
+        callbackRef.current = callback;
+    }, [callback]);
 
+    // Create the debounced function
+    const debouncedFunction = useCallback(
+        ((...args: Parameters<T>) => {
+            // Clear existing timeout
+            if (timeoutRef.current) {
+                window.clearTimeout(timeoutRef.current);
+            }
+
+            // Set new timeout
+            timeoutRef.current = window.setTimeout(() => {
+                callbackRef.current(...args);
+            }, timer);
+        }) as T,
+        [timer]
+    );
+
+    // Add cancel method
+    const cancel = useCallback(() => {
+        if (timeoutRef.current) {
+            window.clearTimeout(timeoutRef.current);
+            timeoutRef.current = undefined;
+        }
+    }, []);
+
+    // Clean up on unmount
     useEffect(() => {
         return () => {
-            debouncedCallback.cancel(); // Clean up the debounce timer
+            cancel();
         };
-    }, [debouncedCallback]);
+    }, [cancel]);
 
-    return debouncedCallback;
-};
+    // Return the debounced function with cancel method
+    return Object.assign(debouncedFunction, { cancel });
+}
 
-//! Example
+//! Example Usage
 
-// const Input = () => {
-//     const [value, setValue] = useState();
+// import { useState } from 'react';
+// import { useDebounce } from './useDebounce';
 
-//     const debouncedRequest = useDebounce(callbackfunction,1000);
+// const SearchInput = () => {
+//     const [value, setValue] = useState('');
 
-//     const onChange = (e) => {
-//         const value = e.target.value;
-//         setValue(value);
-
-//         debouncedRequest(callbackfunction);
+//     const performSearch = (searchTerm: string) => {
+//         console.log('Searching for:', searchTerm);
+//         // API call logic here
 //     };
 
-//     return <input onChange={onChange} value={value} />;
+//     const debouncedSearch = useDebounce(performSearch, 500);
+
+//     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+//         const newValue = e.target.value;
+//         setValue(newValue);
+//         debouncedSearch(newValue);
+//     };
+
+//     return (
+//         <input
+//             type="text"
+//             value={value}
+//             onChange={handleChange}
+//             placeholder="Search..."
+//         />
+//     );
 // };

@@ -12,7 +12,7 @@ export const Staff_Roles = {
     trainer: 'TRAINER',
     frontDeskAdmin: 'FRONT DESK ADMIN',
     webMaster: `Web Master`,
-} as any;
+} as const;
 
 export const ActivityLevel = {
     ROOKIE: 'Rookie',

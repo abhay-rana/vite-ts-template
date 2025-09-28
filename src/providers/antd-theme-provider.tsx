@@ -1,5 +1,5 @@
 import { ConfigProvider } from 'antd';
-import { useTheme } from '~/hooks';
+// import { useTheme } from '~/hooks/use-theme';
 
 const antdLightTheme = {
     components: {
@@ -8,7 +8,7 @@ const antdLightTheme = {
             optionPadding: '2px 10px',
             optionFontSize: '11px',
             colorText: 'black',
-            optionSelectedBg: '#EEF2FE'
+            optionSelectedBg: '#EEF2FE',
         },
         Form: {
             colorText: 'black',
@@ -27,11 +27,11 @@ const antdDarkTheme = {
             optionPadding: '2px 10px',
             optionFontSize: '11px',
             colorText: '#ffffff',
-            optionSelectedBg: '#282A2C'
+            optionSelectedBg: '#282A2C',
         },
         Form: {
             colorText: '#ffffff',
-            labelColor: '#f5f6f6'
+            labelColor: '#f5f6f6',
         },
         Modal: {
             contentBg: '#191B1C',
@@ -46,12 +46,13 @@ const antdDarkTheme = {
         Button: {
             defaultBg: '#282A2C',
             defaultHoverBg: '#282A2C',
-        }
+        },
     },
 };
 
 const AntdThemeProvider = ({ children }) => {
-    const { theme } = useTheme();
+    // const { theme } = useTheme();
+    const theme = 'light';
 
     const themeConfig = theme === 'light' ? antdLightTheme : antdDarkTheme;
     console.log({ theme, themeConfig });

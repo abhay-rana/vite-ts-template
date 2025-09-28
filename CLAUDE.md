@@ -126,3 +126,120 @@ The project supports both custom Tailwind theming and Ant Design theme customiza
 - Font system using Poppins and custom fonts
 - Responsive breakpoint system with mobile-first approach
 - Dark mode support with class-based toggling
+
+## CLI Scaffold Project Structure
+
+This repository serves as the foundation for creating a CLI tool that scaffolds Vite React TypeScript projects. The CLI tool will prompt users with multiple configuration questions and generate customized project templates based on their selections.
+
+```
+create-my-vite-app/
+├── bin/
+│   └── index.js        # Main CLI entry point with argument parsing and command routing
+├── lib/
+│   ├── prompts.js      # Interactive user prompts for template selection and configuration
+│   ├── install.js      # Dependency installation logic and package manager detection
+│   └── setup.js        # Post-setup tasks (git init, final messages, cleanup)
+├── templates/
+│   ├── base/           # Vite + React + TS (minimal setup)
+│   ├── components/     # Reusable template components and configurations
+│   └── configs/        # Configuration files for different library combinations
+├── package.json        # CLI package configuration with bin entry and dependencies
+└── README.md           # CLI usage documentation and examples
+```
+
+### Interactive CLI Prompts
+
+The CLI will ask users a series of questions to customize their project:
+
+#### Core Project Configuration
+1. **Project Name**: "What is the name of your project?"
+   - Validates project name format
+   - Checks if directory already exists
+   - Creates project directory
+
+2. **Package Manager**: "Which package manager would you like to use?"
+   - Options: npm, yarn, pnpm
+   - Auto-detects available package managers
+
+#### UI Library & Styling
+3. **UI Component Library**: "Do you want to include a UI component library?"
+   - ✅ Ant Design v5 (with theme customization)
+   - ✅ Material-UI (MUI)
+   - ✅ Chakra UI
+   - ❌ None (custom components only)
+
+4. **CSS Framework**: "Which CSS framework would you like to use?"
+   - ✅ Tailwind CSS (with custom config)
+   - ✅ CSS Modules
+   - ✅ Styled Components
+   - ❌ Plain CSS only
+
+#### State Management & Data Fetching
+5. **State Management**: "Do you need state management?"
+   - ✅ Redux Toolkit (with Redux Persist)
+   - ✅ Zustand
+   - ✅ Jotai
+   - ❌ React state only
+
+6. **Data Fetching**: "Do you want to include data fetching libraries?"
+   - ✅ React Query (TanStack Query)
+   - ✅ SWR
+   - ✅ Apollo Client (for GraphQL)
+   - ❌ Fetch API only
+
+#### Routing & Development Tools
+7. **Routing**: "Do you need client-side routing?"
+   - ✅ React Router v6
+   - ✅ Wouter (lightweight)
+   - ❌ No routing
+
+8. **Development Tools**: "Which development tools would you like?"
+   - ✅ Storybook (component development)
+   - ✅ ESLint + Prettier (code quality)
+   - ✅ Husky + lint-staged (git hooks)
+   - ✅ Jest + Testing Library (testing)
+
+9. **Icons & Assets**: "Do you want icon libraries?"
+   - ✅ Lucide React
+   - ✅ React Icons
+   - ✅ Heroicons
+   - ❌ No icon library
+
+#### Additional Features
+10. **Progressive Web App**: "Make it a PWA?"
+    - ✅ Yes (with service worker and manifest)
+    - ❌ No
+
+11. **Git Repository**: "Initialize Git repository?"
+    - ✅ Yes (with initial commit)
+    - ❌ No
+
+### Dynamic Template Generation
+
+Based on user selections, the CLI will:
+
+1. **Copy Base Template**: Start with Vite + React + TypeScript foundation
+2. **Apply Configurations**: Add selected libraries and their configurations
+3. **Modify Files**: Update package.json, vite.config.ts, and other config files
+4. **Add Components**: Include component examples for selected UI libraries
+5. **Setup Development Environment**: Configure ESLint, Prettier, and other tools
+6. **Install Dependencies**: Run package manager installation
+7. **Initialize Git**: Create initial commit if requested
+
+### Template Combinations
+
+The CLI supports these common combinations:
+
+- **Minimal**: Vite + React + TS + Tailwind
+- **Enterprise**: Vite + React + TS + Ant Design + Redux Toolkit + React Query + React Router
+- **Modern Stack**: Vite + React + TS + Tailwind + Zustand + React Query + Wouter
+- **Full Featured**: All libraries with Storybook, testing, and PWA support
+
+### CLI Features
+- Interactive template selection with multiple configuration options
+- Project name validation and directory creation
+- Dynamic dependency installation based on selections
+- Automatic configuration file generation
+- Git repository initialization with initial commit
+- Post-setup instructions with next steps and useful commands
+- Support for multiple package managers (npm, yarn, pnpm)
